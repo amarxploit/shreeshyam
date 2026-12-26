@@ -6,13 +6,13 @@ function renderCatalogue(query=""){
   if(!catalogue)return;
   const q=query.trim().toLowerCase();
   let total=0;
-  catalogue.innerHTML=window.MYK_CATEGORIES.map(c=>{
+  catalogue.innerHTML=window.MYK_CATEGORIES.map((c,index)=>{
     const products=c.products.filter(name=>!q||name.toLowerCase().includes(q)||c.name.toLowerCase().includes(q)||c.title.toLowerCase().includes(q));
     if(!products.length)return "";
     total+=products.length;
-    return `<details class="catalogue-family" open><summary><span><strong>${c.name} · ${c.title}</strong><small>${c.description}</small></span><span class="family-count">${products.length} products⌄</span></summary><div class="product-list">${products.map(name=>`<article class="product-item"><b>${name}</b><a href="https://mykarment.com/technical-data-sheets/" target="_blank" rel="noopener">Official TDS & details ↗</a></article>`).join("")}</div></details>`;
+    return `<details class="catalogue-family"><summary><span><strong>${c.name}</strong><small>${c.title}</small></span><span class="family-count">${products.length} products <b>＋</b></span></summary><div class="family-products">${products.map((name,i)=>`<details class="catalogue-product"><summary><span>${name}</span><b>＋</b></summary><div class="product-detail"><p>${c.title} · ${name}</p><p>Product information and technical specifications are available in the official MYK Arment technical documents.</p><a href="https://mykarment.com/technical-data-sheets/" target="_blank" rel="noopener">View product details / TDS ↗</a></div></details>`).join("")}</div></details>`;
   }).join("");
-  if(count)count.textContent=total+" products shown";
+  if(count)count.textContent=total+" products";
 }
 renderCatalogue();
 search?.addEventListener("input",e=>renderCatalogue(e.target.value));
