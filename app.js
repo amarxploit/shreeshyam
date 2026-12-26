@@ -2,4 +2,17 @@ const grid=document.getElementById("categoryGrid");if(grid){grid.innerHTML=windo
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelector(".menu-toggle")?.addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
-document.getElementById("enquiryForm")?.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent("MYK Arment website enquiry");const body=encodeURIComponent("Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\nInterest: "+d.get("interest")+"\nProject details: "+d.get("message"));window.location.href="mailto:contact@example.com?subject="+subject+"&body="+body;});
+document.getElementById("enquiryForm")?.addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=new FormData(e.currentTarget);
+  const message=[
+    "Hello MYK Arment, I would like to make an enquiry.",
+    "",
+    "Name: "+(d.get("name")||""),
+    "Email: "+(d.get("email")||""),
+    "Interest: "+(d.get("interest")||""),
+    "Project details: "+(d.get("message")||"")
+  ].join("\n");
+  const whatsappUrl="https://wa.me/919658478656?text="+encodeURIComponent(message);
+  window.location.href=whatsappUrl;
+});
