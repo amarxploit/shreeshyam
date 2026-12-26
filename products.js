@@ -10,13 +10,5 @@ window.MYK_CATEGORIES = [
 ];
 
 
-// Category imagery used inside the catalogue; no product links or redirects.
-const MYK_CATEGORY_PHOTOS = {
-  AquaArm: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=85",
-  ReArm: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
-  ArmGrout: "https://images.unsplash.com/photo-1513467655676-561b7d489a88?auto=format&fit=crop&w=1000&q=85",
-  Armix: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85",
-  FloArm: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85",
-  SealArm: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
-};
-window.MYK_CATEGORIES.forEach(category => { category.photo = MYK_CATEGORY_PHOTOS[category.name]; });
+// Only add an image URL here when it is the verified photo of that exact product.
+window.MYK_PRODUCT_PHOTOS = {};
